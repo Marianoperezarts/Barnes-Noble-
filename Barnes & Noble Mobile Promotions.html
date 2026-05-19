@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barnes & Noble Mobile Promotions</title>
+  <style>
+    /* Reset & Base */
+    body {
+      font-family: Georgia, serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f7f6f2;
+      color: #222;
+      -webkit-text-size-adjust: 100%;
+    }
+    table { border-collapse: collapse; width: 100%; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Layout */
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #fff;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: #004631;
+      color: #fff;
+      text-align: center;
+      padding: 12px 10px;
+      font-family: sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      line-height: 1.4;
+    }
+    .top-bar a { color: #fff; text-decoration: underline; }
+
+    /* Logo Header */
+    .logo-header {
+      text-align: center;
+      padding: 20px 0;
+      background-color: #fff;
+      border-bottom: 2px solid #004631;
+    }
+    .logo-header h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 26px;
+      color: #004631;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background-color: #fdfaf4;
+      padding: 35px 20px;
+      border-bottom: 1px solid #e1ded7;
+    }
+    .hero-tag {
+      font-size: 11px;
+      font-family: sans-serif;
+      letter-spacing: 2px;
+      color: #666;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .hero h2 {
+      font-size: 28px;
+      color: #004631;
+      margin: 0 0 12px;
+      font-weight: normal;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 15px;
+      font-style: italic;
+      color: #555;
+      margin: 0 0 25px;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: #004631;
+      color: #fff !important;
+      padding: 14px 24px;
+      text-decoration: none;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 4px;
+      display: inline-block;
+      letter-spacing: 1px;
+      min-width: 200px;
+      text-align: center;
+    }
+    .btn-secondary {
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: #004631;
+      text-decoration: none;
+      border-bottom: 2px solid #004631;
+      padding-bottom: 4px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    /* Promo Rows */
+    .promo-row {
+      padding: 25px 20px;
+      border-bottom: 1px solid #e8e6e0;
+      text-align: center;
+      background-color: #fff;
+    }
+    .promo-row h3 {
+      font-size: 20px;
+      color: #004631;
+      margin: 0 0 10px;
+      font-family: 'Times New Roman', serif;
+      font-weight: normal;
+    }
+    .promo-row p {
+      font-size: 14px;
+      color: #444;
+      margin: 0 0 15px;
+      font-family: sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Book Section */
+    .book-section {
+      padding: 35px 20px;
+      text-align: center;
+      background-color: #fcfbfa;
+      border-bottom: 1px solid #e8e6e0;
+    }
+    .book-section h2 {
+      font-size: 22px;
+      color: #004631;
+      margin: 0 0 5px;
+      font-weight: normal;
+    }
+    .section-subtitle {
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 25px;
+    }
+    .book-card {
+      background: #fff;
+      border: 1px solid #e1ded7;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+    .book-cover-placeholder {
+      width: 110px;
+      height: 165px;
+      background-color: #e1ded7;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #555;
+      font-family: sans-serif;
+      font-weight: bold;
+      box-shadow: 2px 2px 6px rgba(0,0,0,.08);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .book-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #222;
+      margin: 5px 0 2px;
+    }
+    .book-author {
+      font-size: 13px;
+      color: #666;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+    .publisher-tag {
+      font-family: sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      color: #fff;
+      background-color: #b01e23;
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
+    }
+    .dc-tag    { background-color: #003e7e; }
+    .viz-tag   { background-color: #e96b25; }
+
+    /* Membership Banner */
+    .membership-banner {
+      background-color: #f1ebd9;
+      padding: 35px 20px;
+      text-align: center;
+      border-bottom: 1px solid #e1ded7;
+    }
+    .membership-banner h4 {
+      font-size: 20px;
+      color: #004631;
+      margin: 0 0 12px;
+      font-family: 'Times New Roman', serif;
+      font-weight: normal;
+    }
+    .membership-banner p {
+      font-size: 14px;
+      font-family: sans-serif;
+      color: #444;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #222;
+      color: #fff;
+      text-align: center;
+      padding: 35px 20px;
+      font-family: sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer a {
+      color: #f1ebd9;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px 10px;
+    }
+    .footer p {
+      margin: 20px 0 0;
+      color: #aaa;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .footer-legal a {
+      color: #aaa;
+      text-decoration: underline;
+      margin: 0 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      FREE SHIPPING ON ORDERS $60+<br>
+      <a href="#">OR PICK UP IN STORE IN 2 HOURS</a>
+    </div>
+
+    <!-- Header -->
+    <div class="logo-header">
+      <h1>Barnes &amp; Noble</h1>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-tag">Our New Book Club Pick</div>
+      <h2>Good Joy, Bad Joy</h2>
+      <p>A moving celebration of friendship, memory, and connection.</p>
+      <a href="#" class="btn-primary">SHOP THE BOOK CLUB PICK</a>
+    </div>
+
+    <!-- Graphic Novels & Manga -->
+    <div class="book-section">
+      <h2>Graphic Novels &amp; Manga</h2>
+      <div class="section-subtitle">Explore top stories from the world's finest publishers</div>
+
+      <div class="book-card">
+        <span class="publisher-tag">MARVEL</span>
+        <div class="book-cover-placeholder"><img src="Spiderman.jpg"></div>
+        <div class="book-title">Spider-Man: Miles Morales Vol. 1</div>
+        <div class="book-author">Brian Michael Bendis & Sara Pichelli</div>
+        <a href="#" class="btn-secondary">EXPLORE MARVEL</a>
+      </div>
+
+      <div class="book-card">
+        <span class="publisher-tag dc-tag">DC COMICS</span>
+        <div class="book-cover-placeholder"><img src="BatmanHush.jpg"></div>
+        <div class="book-title">Batman: Hush (Compact Comics Edition)</div>
+        <div class="book-author">Jeph Loeb &amp; Jim Lee</div>
+        <a href="#" class="btn-secondary">EXPLORE DC</a>
+      </div>
+
+      <div class="book-card">
+        <span class="publisher-tag viz-tag">VIZ MEDIA</span>
+        <div class="book-cover-placeholder"><img src="inuyasha vol 1.jpg"></div>
+        <div class="book-title">Inuyasha (VIZBIG Edition) Vol. 1</div>
+        <div class="book-author">Rumiko Takahashi</div>
+        <a href="#" class="btn-secondary">EXPLORE MANGA</a>
+      </div>
+    </div>
+
+    <!-- Promo Rows -->
+    <div class="promo-row" style="background-color: #fdfdfd;">
+      <h3>Hardcover Bestsellers</h3>
+      <p>Dive into the season's hottest releases and enjoy <strong>30% OFF</strong> the books everyone is reading.</p>
+      <a href="#" class="btn-secondary">SHOP THE 30% OFF LIST</a>
+    </div>
+
+    <div class="promo-row">
+      <h3>Spring Into Reading</h3>
+      <p>Refresh your shelves for May! Discover our handpicked curated paperbacks up to 25% off.</p>
+      <a href="#" class="btn-secondary">EXPLORE SPRING PICKS</a>
+    </div>
+
+    <div class="promo-row" style="background-color: #fdfdfd;">
+      <h3>Gifts for Dads &amp; Grads</h3>
+      <p>Father's Day and Graduation celebrations are just around the corner. Find perfect, lasting gift ideas.</p>
+      <a href="#" class="btn-secondary">SHOP THE GIFT GUIDE</a>
+    </div>
+
+    <!-- Membership Banner -->
+    <div class="membership-banner">
+      <h4>Join Premium Membership</h4>
+      <p>Get an extra 10% off almost everything online and in-store, earn rewards, and enjoy free shipping with no minimum order limits.</p>
+      <a href="#" class="btn-primary" style="background-color: #222;">JOIN TODAY</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>
+        <a href="#">Find a Store</a><br>
+        <a href="#">B&amp;N Reads Blog</a><br>
+        <a href="#">Poured Over Podcast</a><br>
+        <a href="#">Gift Cards</a>
+      </div>
+      <p>
+        &copy; 2026 Barnes &amp; Noble Booksellers, Inc.<br>
+        122 Fifth Avenue, New York, NY 10011<br><br>
+        You are receiving this email because you signed up for special offers from Barnes &amp; Noble.<br><br>
+        <span class="footer-legal">
+          <a href="#">Manage Preferences</a> | <a href="#">Unsubscribe</a>
+        </span>
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
